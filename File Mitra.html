@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File Mithra: Free PDF, Image and Document Tools Online</title>
+<meta name="description" content="Merge, split, compress and convert PDF, image, Word and Excel files free in your browser. Files are never uploaded.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#12302b;background:#e7f3ee}
+header{color:#fff;text-align:center;padding:20px 16px 90px;background:#0d5c4d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='%23fff' opacity='.12'%3E%3Cpath transform='rotate(-14 150 150)' d='M80 60h100l40 40v140H80z'/%3E%3Cpath transform='rotate(12 1050 140)' d='M980 50h100l40 40v140H980z'/%3E%3Ccircle cx='330' cy='60' r='34'/%3E%3Crect x='830' y='250' width='90' height='70' rx='8'/%3E%3C/g%3E%3Cpath fill='%23e7f3ee' d='M0 340Q300 280 600 340T1200 330V400H0z'/%3E%3C/svg%3E") center/cover}
+b.logo{display:block;text-align:left;font-size:1.4rem}
+h1{font:700 clamp(1.8rem,5vw,3rem)/1.15 Georgia,serif;margin:44px auto 10px;max-width:700px}
+main{max-width:1000px;margin:-40px auto 40px;padding:0 16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#grid button{font:inherit;text-align:left;background:#fff;color:inherit;border:0;border-bottom:4px solid var(--c);border-radius:12px;padding:16px;cursor:pointer}
+#grid i{display:block;font-style:normal;font-size:2rem}
+#grid button:hover{background:#fff6d6}
+dialog{border:0;border-radius:16px;width:min(440px,92vw);padding:22px}
+input,dialog button{font:inherit;width:100%;margin-top:12px;padding:11px;border-radius:8px;border:1px solid #789}
+dialog button{background:#0d5c4d;color:#fff;border:0;cursor:pointer}
+button:disabled{opacity:.5}
+#out a{display:block;margin-top:10px;background:#ffd966;color:#12302b;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+
+:root{--a:#4b2bd6;--b:#d6247a;--d:#160f3d}
+[data-t=ocean]{--a:#0369a1;--b:#0f766e;--d:#06243a}
+[data-t=sunset]{--a:#c2410c;--b:#be123c;--d:#3b0d16}
+body{background:var(--d);min-height:100vh}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,var(--a),transparent 40%),radial-gradient(circle at 75% 65%,var(--b),transparent 40%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-7%) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+header{background:none;padding-bottom:70px}
+h1{font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(2.1rem,7vw,4rem)}
+#themes{display:flex;gap:8px;justify-content:center;margin-top:16px}
+#themes button,#find{font:inherit;border:2px solid #fff;border-radius:99px;cursor:pointer}
+#themes button{color:#fff;background:transparent;padding:6px 16px}
+#find{max-width:460px;padding:14px 20px;margin:0 0 20px;display:block;width:100%;cursor:text}
+main{margin-top:-30px}
+#find{margin-inline:auto}
+#grid button{box-shadow:0 8px 24px #0004;border-bottom-width:6px;font-weight:700;transition:transform .15s}
+#grid button:hover,#grid button:focus-visible{transform:translateY(-6px);background:#fff}
+#grid i{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,#fff);margin-bottom:10px}
+dialog{box-shadow:0 20px 60px #0008;border-top:8px solid var(--b)}
+dialog::backdrop{background:#0009}
+dialog button{background:var(--a)}
+#files{border:2px dashed var(--a);padding:28px 10px}
+footer{color:#fff;text-align:center;padding:10px 16px 40px}
+
+dialog #close{background:#e5e7eb;color:#111}
+html[data-m=day]{--d:#fff7d6}
+html[data-m=day] body::before{opacity:.55}
+html[data-m=day] :is(header,footer){color:#17123a}
+html[data-m=day] #themes button{color:#17123a;border-color:#17123a}
+html[data-m=day] #find{border-color:var(--a)}
+html[data-m=night]{--d:#14161c;--s:55%;--l:76%;color-scheme:dark}
+html[data-m=night] body::before{opacity:.25;animation:none}
+html[data-m=night] :is(header,footer){color:#d9d6cc}
+html[data-m=night] #themes button{color:#d9d6cc;border-color:#777}
+html[data-m=night] :is(#grid button,#find,dialog){background:#22252e!important;color:#d9d6cc}
+html[data-m=night] #grid button:hover{background:#2c303b!important}
+html[data-m=night] #grid i{background:#343947}
+html[data-m=night] dialog #close{background:#3a3f4d;color:#eee}
+#mode{display:block;margin:12px auto 0;font:inherit;padding:8px 16px;border-radius:99px;border:0}
+
+dialog{--h:200;background:radial-gradient(circle at 100% 0,hsl(var(--h) 90% 68%) 0 90px,transparent 91px),radial-gradient(circle at 0 100%,hsl(calc(var(--h) + 70) 90% 75%) 0 110px,transparent 111px),linear-gradient(160deg,hsl(var(--h) 100% 96%),hsl(calc(var(--h) + 70) 100% 91%))}
+dialog::after{content:attr(data-i);position:absolute;top:14px;right:16px;font-size:3rem;pointer-events:none}
+#files{background:#fffc;border-color:hsl(var(--h) 70% 40%);border-radius:14px}
+html[data-m=night] dialog{background:radial-gradient(circle at 100% 0,hsl(var(--h) 35% 30%) 0 90px,transparent 91px),radial-gradient(circle at 0 100%,hsl(calc(var(--h) + 70) 30% 24%) 0 110px,transparent 111px),#22252e!important}
+html[data-m=night] #files{background:#0003}
+html[data-m=day]{--d:hsl(var(--g,45) 100% 90%)}
+html[data-m=night]{--d:hsl(var(--g,220) 22% 10%)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&family=Playfair+Display:ital,wght@1,700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+html.boot body>:not(#splash){visibility:hidden}
+html.boot,html.boot body{background:#fff!important}
+html body #splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#fff;pointer-events:none;animation:out 4.2s forwards}
+#splash svg{width:170px;height:170px}
+
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes out{80%{opacity:1}to{opacity:0;visibility:hidden}}
+</style>
+<script>document.documentElement.className='boot';setTimeout(()=>document.documentElement.classList.remove('boot'),3400);</script>
+</head>
+<body>
+<div id="splash"><svg viewBox="0 0 120 120" role="img" aria-label="File Mithra"><defs><linearGradient id="fm" x2="1" y2="1"><stop stop-color="#5bb8f5"/><stop offset="1" stop-color="#2f5fd0"/></linearGradient></defs><g class="all"><rect x="10" y="10" width="100" height="100" rx="26" fill="url(#fm)"/><path d="M36 27h33l19 19v43q0 5-5 5H36q-5 0-5-5V32q0-5 5-5z" fill="#fff"/><path d="M69 27v14q0 5 5 5h14z" fill="#b9d8f5"/><path d="M45 60h28l-7-7M75 74H47l7 7" fill="none" stroke="#2f5fd0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+<div id="top" style="position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-align:center;font-weight:700;padding:10px"></div>
+<header><div style="max-width:420px;margin:0 auto 14px"><input id="mail" type="email" placeholder="Your email, for a personal greeting" aria-label="Your email" style="margin:0;width:100%"><small style="display:block">Stays on this device. It is not sent anywhere.</small></div><div id="lang" style="position:absolute;left:-9999px"></div><details id="pick" class="notranslate" translate="no"><summary>🌐 Language</summary><div></div></details><b class="logo notranslate"><svg width="42" height="42" viewBox="0 0 48 48" style="vertical-align:middle"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#ff7a18"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M13 9h15l8 8v22H13z" fill="#fff"/><path d="M26 18l-8 10h6l-2 8 9-11h-6z" fill="#7b2ff7"/></svg> File Mithra</b><div id="slogan" style="text-align:left"></div><h1>Drop it, change it, done!</h1><p>Free to use. No sign-up. Your files stay on your device.</p><select id="mode" aria-label="Day or night colours"><option value="">Auto (by time)</option><option value="day">Day</option><option value="night">Night</option></select><div id="themes"><button type="button" id="shuffle">Change colours</button></div></header>
+<main><input id="find" type="search" placeholder="Search tools, like merge or JPG" aria-label="Search tools"><div id="grid"></div></main>
+<footer>Press Ctrl+D (⌘D on Mac) to bookmark File Mithra for your next file.</footer>
+<dialog id="box">
+<h2 id="name"></h2><div id="emo" aria-hidden="true" style="font-size:2rem;letter-spacing:8px"></div><p id="help"></p>
+<input type="file" id="files"><input id="opt" hidden>
+<button id="go">Start</button><div id="out" aria-live="polite"></div>
+<button id="close">Close</button>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// id, icon, name, accepted files, help, option box
+const tools=[
+['merge','📚','Merge PDF','.pdf','Choose two or more PDFs. They join in the order listed.'],
+['split','✂️','Split PDF','.pdf','Saves every page as its own PDF.'],
+['compress','🗜️','Compress PDF','.pdf','Best for scans. Text will no longer be selectable.'],
+['organize','🗂️','Organize PDF','.pdf','Type the pages to keep, in your order.','Example: 3,1,2'],
+['rotate','🔄','Rotate PDF','.pdf','Turns every page 90° clockwise.'],
+['number','🔢','Page numbers','.pdf','Adds a number to the bottom of each page.'],
+['water','💧','Watermark','.pdf','Stamps your text on each page (English letters).','Watermark text'],
+['img2pdf','🖼️','JPG to PDF','.jpg,.jpeg,.png,.webp','One page per picture.'],
+['pdf2img','📸','PDF to JPG','.pdf','One picture per page.'],
+['pdf2txt','📝','PDF to text','.pdf','Pulls out selectable text.'],
+['jpg','🟧','Image to JPG','image/*','Convert pictures to JPG.'],
+['png','🟦','Image to PNG','image/*','Convert pictures to PNG.'],
+['word','📄','Word to text','.docx','Extracts the text from a Word file.'],
+['csv','📊','Excel to CSV','.xlsx,.xls','One CSV per sheet.'],
+['xlsx','📈','CSV to Excel','.csv','Makes an .xlsx file.'],
+['icomp','🪶','Compress image','image/*','Makes a smaller JPG.'],
+['resize','📐','Resize image','image/*','Type the new width in pixels.','Example: 800'],
+['gray','🌑','Black and white','image/*','Removes colour from a picture.'],
+['flip','🪞','Flip image','image/*','Mirrors a picture left to right.'],
+['webp','🌐','Image to WEBP','image/*','Convert a picture to WEBP.'],
+['reverse','🔁','Reverse PDF','.pdf','Puts the pages in reverse order.'],
+['html','🧾','Word to HTML','.docx','Makes a web page from a Word file.'],
+['json','🧱','CSV to JSON','.csv','Makes a JSON file.']];
+let tool;
+const paint=(text,start)=>[...text].map((ch,k)=>ch===' '?' ':`<span style="color:hsl(${(start+k*37)%360} var(--s,80%) var(--l,36%))">${ch}</span>`).join('');
+tools.forEach((t,i)=>{
+ const b=document.createElement('button');
+ b.style.setProperty('--c',`hsl(${i*47} 65% 48%)`);
+ b.innerHTML=`<i>${t[1]}</i>${paint(t[2],i*47)}`;
+ b.onclick=()=>{
+  tool=t[0];const h=(i*47+180+(+document.documentElement.style.getPropertyValue('--g')||0))%360;
+  $('name').innerHTML=paint(t[2],h);
+  $('box').style.setProperty('--h',h);$('box').dataset.i=t[1];
+  $('box').style.borderTopColor=`hsl(${h} 75% 45%)`;
+  $('go').style.background=`hsl(${h} 70% 34%)`;$('help').textContent=t[4];
+  $('files').value='';$('files').accept=t[3];
+  $('files').multiple=['merge','img2pdf','jpg','png'].includes(tool);
+  $('opt').hidden=!t[5];$('opt').placeholder=t[5]||'';$('opt').value='';
+  $('out').textContent='';$('box').showModal();
+ };
+ $('grid').append(b);
+});
+$('close').onclick=()=>$('box').close();
+function save(data,name){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data]));a.download=name;
+ a.textContent='Download '+name;$('out').append(a);
+}
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const blob=(c,type)=>new Promise(r=>c.toBlob(r,type,.8));
+async function picture(f,type){
+ const im=await createImageBitmap(f),c=canvas(im.width,im.height),x=c.getContext('2d');
+ if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+ x.drawImage(im,0,0);return blob(c,type);
+}
+async function run(files){
+ const {PDFDocument:P,degrees,rgb,StandardFonts}=PDFLib;
+ const f=files[0],base=f.name.replace(/\.[^.]+$/,'');
+ if(['icomp','resize','gray','flip','webp'].includes(tool)){
+  const im=await createImageBitmap(f),w=tool==='resize'?Math.round(+$('opt').value):im.width;
+  if(!(w>0&&w<=10000))throw Error();
+  const c=canvas(w,Math.max(1,Math.round(im.height*w/im.width))),x=c.getContext('2d');
+  if(tool!=='webp'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+  if(tool==='gray')x.filter='grayscale(1)';
+  if(tool==='flip'){x.translate(w,0);x.scale(-1,1)}
+  x.drawImage(im,0,0,c.width,c.height);
+  const type=tool==='webp'?'webp':'jpeg';
+  return save(await blob(c,'image/'+type),base+'-new.'+(type==='webp'?'webp':'jpg'));
+ }
+ if(tool==='html')return save('<meta charset="utf-8">'+(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value,base+'.html');
+ if(tool==='json'){const w=XLSX.read(await f.text(),{type:'string',raw:true});return save(JSON.stringify(XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]]),null,1),base+'.json')}
+ if(tool==='reverse'){const d=await P.load(await f.arrayBuffer()),o=await P.create();(await o.copyPages(d,d.getPageIndices().reverse())).forEach(p=>o.addPage(p));return save(await o.save(),base+'-reversed.pdf')}
+ if(tool==='jpg'||tool==='png'){
+  for(const g of files)save(await picture(g,tool==='jpg'?'image/jpeg':'image/png'),g.name.replace(/\.[^.]+$/,'')+'.'+tool);
+  return;
+ }
+ if(tool==='merge'||tool==='img2pdf'){
+  const d=await P.create();
+  for(const g of files){
+   if(tool==='merge'){
+    const s=await P.load(await g.arrayBuffer());
+    (await d.copyPages(s,s.getPageIndices())).forEach(p=>d.addPage(p));
+   }else{
+    const im=await d.embedJpg(await (await picture(g,'image/jpeg')).arrayBuffer());
+    d.addPage([im.width,im.height]).drawImage(im,{x:0,y:0,width:im.width,height:im.height});
+   }
+  }
+  return save(await d.save(),tool==='merge'?'merged.pdf':'pictures.pdf');
+ }
+ if(tool==='word')return save((await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value,base+'.txt');
+ if(tool==='csv'){
+  const w=XLSX.read(await f.arrayBuffer());
+  return w.SheetNames.forEach(n=>save('\ufeff'+XLSX.utils.sheet_to_csv(w.Sheets[n]),`${base}-${n}.csv`));
+ }
+ if(tool==='xlsx')return save(XLSX.write(XLSX.read(await f.text(),{type:'string',raw:true}),{type:'array',bookType:'xlsx'}),base+'.xlsx');
+ const buf=await f.arrayBuffer();
+ if(['pdf2img','pdf2txt','compress'].includes(tool)){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const s=await pdfjsLib.getDocument({data:buf}).promise,d=await P.create();let text='';
+  for(let i=1;i<=s.numPages;i++){
+   const pg=await s.getPage(i);
+   if(tool==='pdf2txt'){text+=(await pg.getTextContent()).items.map(t=>t.str+(t.hasEOL?'\n':'')).join('')+'\n\n';continue}
+   const v=pg.getViewport({scale:1.5}),c=canvas(v.width,v.height);
+   await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+   const jpg=await blob(c,'image/jpeg');
+   if(tool==='pdf2img'){save(jpg,`${base}-page${i}.jpg`);continue}
+   const size=[v.width/1.5,v.height/1.5];
+   d.addPage(size).drawImage(await d.embedJpg(await jpg.arrayBuffer()),{x:0,y:0,width:size[0],height:size[1]});
+  }
+  if(tool==='pdf2txt')save(text,base+'.txt');
+  if(tool==='compress'){
+   const out=await d.save();
+   if(out.length<f.size)save(out,base+'-small.pdf');else $('out').textContent='This PDF is already small. Compressing would make it bigger.';
+  }
+  return;
+ }
+ const d=await P.load(buf),n=d.getPageCount();
+ if(tool==='split'||tool==='organize'){
+  const list=tool==='split'?d.getPageIndices().map(i=>[i]):[$('opt').value.split(',').map(x=>x-1)];
+  if(list.flat().some(i=>!Number.isInteger(i)||i<0||i>=n))throw Error();
+  for(const ids of list){
+   const o=await P.create();(await o.copyPages(d,ids)).forEach(p=>o.addPage(p));
+   save(await o.save(),tool==='split'?`${base}-page${ids[0]+1}.pdf`:base+'-organized.pdf');
+  }
+  return;
+ }
+ const font=await d.embedFont(StandardFonts.Helvetica);
+ d.getPages().forEach((p,i)=>{
+  const {width:w,height:h}=p.getSize();
+  if(tool==='rotate')p.setRotation(degrees((p.getRotation().angle+90)%360));
+  if(tool==='number')p.drawText(String(i+1),{x:w/2,y:20,size:12,font});
+  if(tool==='water')p.drawText($('opt').value,{x:w*.15,y:h*.25,size:48,font,rotate:degrees(45),opacity:.3,color:rgb(.4,.4,.4)});
+ });
+ save(await d.save(),base+'-edited.pdf');
+}
+$('go').onclick=async()=>{
+ const files=[...$('files').files];$('out').textContent='';
+ if(!files.length)return $('out').textContent='Choose a file first.';
+ $('go').disabled=true;
+ try{await run(files)}catch(e){$('out').textContent='That didn’t work. Check the file isn’t locked or damaged, and check any page numbers you typed.'}
+ $('go').disabled=false;
+};
+</script>
+<script>
+document.querySelectorAll('#themes button').forEach(b=>b.onclick=()=>{
+ document.documentElement.dataset.t=b.value;try{localStorage.t=b.value}catch(e){}
+});
+try{document.documentElement.dataset.t=localStorage.t||''}catch(e){}
+$('find').oninput=e=>document.querySelectorAll('#grid button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+const z=$('files');
+z.ondragover=e=>e.preventDefault();
+z.ondrop=e=>{e.preventDefault();z.files=e.dataTransfer.files};
+</script>
+<script>
+function mode(){const h=new Date().getHours();document.documentElement.dataset.m=$('mode').value||(h>=6&&h<18?'day':'night')}
+try{$('mode').value=localStorage.m||''}catch(e){}
+$('mode').onchange=()=>{try{localStorage.m=$('mode').value}catch(e){}mode()};
+mode();setInterval(mode,60000);
+</script>
+<script>
+function shuffle(){
+ let last=0;try{last=+localStorage.g||0}catch(e){}
+ // always at least 70 degrees away from the last colour
+ const g=(last+70+Math.floor(Math.random()*220))%360,st=document.documentElement.style;
+ st.setProperty('--g',g);
+ st.setProperty('--a',`hsl(${(g+90)%360} 75% 45%)`);
+ st.setProperty('--b',`hsl(${(g+210)%360} 75% 45%)`);
+ try{localStorage.g=g}catch(e){}
+}
+$('shuffle').onclick=shuffle;
+addEventListener('pageshow',shuffle);
+</script>
+<style>
+html[data-m=day] :is(#grid button,#find){background:hsl(calc(var(--g,45) + 180) 100% 95%)!important}
+html[data-m=night] :is(#grid button,#find){background:hsl(calc(var(--g,220) + 180) 25% 18%)!important}
+#grid button{border-bottom-color:hsl(var(--g,200) 70% 48%)}
+#grid i{background:hsl(var(--g,200) 75% 86%)}
+html[data-m=night] #grid i{background:hsl(var(--g,200) 25% 30%)}
+</style>
+<style>
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35}
+html[data-p="0"] body::after{background:radial-gradient(#fff 3px,transparent 4px) 0 0/34px 34px}
+html[data-p="1"] body::after{background:repeating-linear-gradient(45deg,#fff 0 12px,transparent 12px 40px)}
+html[data-p="2"] body::after{background:repeating-radial-gradient(circle at 50% 100%,transparent 0 40px,#fff 40px 52px)}
+html[data-p="3"] body::after{background:linear-gradient(#fff 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,#fff 2px,transparent 2px) 0 0/44px 44px}
+html[data-m=night] body::after{opacity:.07}
+</style>
+<script>
+const themeNames=['Dots','Stripes','Waves','Grid'];
+let pattern=Math.floor(Math.random()*4);
+try{if(localStorage.p)pattern=+localStorage.p}catch(e){}
+function top_(){
+ const d=new Date(),h=d.getHours();
+ const hello=h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':'Good evening';
+ $('top').innerHTML=`${hello}${nick?', '+nick:''}! ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${nick?'':'<br><small>Have a good day</small>'}`;
+}
+function nextTheme(){
+ pattern=(pattern+1)%4;
+ document.documentElement.dataset.p=pattern;
+ try{localStorage.p=pattern}catch(e){}
+ top_();
+}
+addEventListener('pageshow',nextTheme);
+$('shuffle').addEventListener('click',nextTheme);
+setInterval(top_,15000);
+</script>
+<style>
+body::after{display:none}
+#desk{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#desk span{position:absolute;font-size:3rem;opacity:.65;white-space:nowrap}
+#desk .sheet{font-size:1.3rem;color:#1e2a5a;padding:18px 16px 30px;border-radius:4px;box-shadow:0 4px 12px #0004;background:repeating-linear-gradient(#fffdf5 0 23px,#a9c4e8 23px 24px)}
+html[data-m=night] #desk{opacity:.35}
+</style>
+<script>
+const tip=pick(['Your files stay on your device','No sign-up needed','Tip: search a tool by name','Drop a file into any tool']);
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function desk(){
+ let d=$('desk');
+ if(!d){d=document.createElement('div');d.id='desk';d.setAttribute('aria-hidden','true');document.body.append(d)}
+ d.textContent='';
+ const things=['😊','✨','🎉','🚀','🌟','📚','📖','📕','📘','📄','📃','📑','🗒️','📜','📁','📂','🗂️','🖊️','🖋️','✒️','✏️','🖍️','📝'];
+ const words=['My notes','Chapter one','Report.pdf','Dear reader','Invoice','Page 7','Draft','Project file'];
+ const fonts=['Caveat','Pacifico','Playfair Display','Special Elite'];
+ for(let i=0;i<24;i++){
+  const e=document.createElement('span'),sheet=i%4===1;
+  e.textContent=sheet?pick(words):pick(things);
+  if(sheet){e.className='sheet';e.style.fontFamily=`'${pick(fonts)}',cursive`;e.style.background=pick(['','#fff3a8','#ffd9e4','#d8f5d0'])||''}
+  e.style.left=(i%3*36+Math.random()*16-4)+'%';
+  e.style.top=(Math.floor(i/3)*12.5+Math.random()*5)+'%';
+  e.style.transform=`rotate(${Math.random()*60-30}deg)`;
+  d.append(e);
+ }
+}
+addEventListener('pageshow',()=>{desk();top_()});
+$('shuffle').addEventListener('click',desk);
+</script>
+<style>dialog::backdrop{background:#0005}</style>
+<script>
+const related={merge:'📚🔗📄➕',split:'✂️📄📑➗',compress:'🗜️📦🤏⚡',organize:'🗂️📁🔀✅',rotate:'🔄🌀↩️📄',number:'🔢1️⃣2️⃣3️⃣',water:'💧🌊🔏💦',img2pdf:'🖼️📷➡️📄',pdf2img:'📸🖼️🌄🎨',pdf2txt:'📝🔤✏️📃',jpg:'🟧🖼️📷🌅',png:'🟦🖼️🎨🧩',word:'📄✍️🔤📘',csv:'📊🧮📋💹',xlsx:'📈🧮📊💼'};
+document.querySelectorAll('#grid button').forEach((b,i)=>b.addEventListener('click',()=>{
+ const icons=related[tools[i][0]];
+ $('emo').textContent=icons;
+ const list=[...new Intl.Segmenter().segment(icons)].map(x=>x.segment);
+ document.querySelectorAll('#desk span:not(.sheet)').forEach(e=>e.textContent=pick(list));
+}));
+$('box').addEventListener('close',desk);
+</script>
+<script>
+var nick='';
+function setNick(n){nick=n;$('mail').hidden=!!n;top_()}
+let saved='';try{saved=localStorage.nick||''}catch(e){}
+setNick(saved.replace(/[^\p{L}]/gu,''));
+$('top').onclick=()=>{try{localStorage.nick=''}catch(e){}setNick('')};
+$('mail').onchange=()=>{
+ let n='';
+ if(!nick){
+  if(!$('mail').value||!$('mail').checkValidity())return $('mail').reportValidity();
+  n=($('mail').value.split('@')[0].split(/[^\p{L}]+/u).find(Boolean)||'friend').slice(0,20);
+  n=n[0].toUpperCase()+n.slice(1).toLowerCase();
+ }
+ $('mail').value='';try{localStorage.nick=n}catch(e){}
+ setNick(n);
+};
+const effects=[
+ [{transform:'scale(.2) rotate(-200deg)',opacity:0},{transform:'none',opacity:1}],
+ [{transform:'perspective(800px) rotateY(100deg)',opacity:0},{transform:'none',opacity:1}],
+ [{transform:'translateX(-110vw) skewX(20deg)'},{transform:'none'}],
+ [{transform:'translateY(-100vh)'},{transform:'translateY(30px)',offset:.7},{transform:'none'}],
+ [{transform:'perspective(800px) rotateX(-95deg)',opacity:0},{transform:'none',opacity:1}]];
+document.querySelectorAll('#grid button').forEach((b,i)=>b.addEventListener('click',()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ $('box').animate(effects[i%effects.length],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
+ const icons=[...new Intl.Segmenter().segment(related[tools[i][0]])].map(x=>x.segment);
+ for(let k=0;k<14;k++){
+  const e=document.createElement('span');e.textContent=pick(icons);
+  e.style.cssText='position:absolute;left:45%;top:40%;font-size:1.8rem;pointer-events:none';
+  $('box').append(e);
+  e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*300-150}px,${Math.random()*300-150}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100,fill:'forwards'}).onfinish=()=>e.remove();
+ }
+}));
+</script>
+<style>
+html[data-l="1"] #grid{grid-template-columns:1fr}
+html[data-l="1"] #grid button{display:flex;align-items:center;gap:16px;border-radius:99px}
+html[data-l="1"] #grid i{margin:0;border-radius:50%}
+html[data-l="2"] #grid button{text-align:center;border-radius:50% 50% 18px 18px}
+html[data-l="2"] #grid i{margin:0 auto 10px}
+html[data-l="3"] #grid button:nth-child(odd){transform:rotate(-2deg)}
+html[data-l="3"] #grid button:nth-child(even){transform:rotate(2deg);border-radius:30px 4px}
+#grid button:active{transform:scale(.93)}
+</style>
+<script>
+function zone(d){
+ try{
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if(tz==='Asia/Kolkata'||tz==='Asia/Calcutta')return 'IST';
+  const n=new Intl.DateTimeFormat('en-US',{timeZoneName:'short'}).formatToParts(d).find(p=>p.type==='timeZoneName').value;
+  return /^(GMT|UTC)/.test(n)?'':n;
+ }catch(e){return ''}
+}
+function language(){const m=document.cookie.match(/googtrans=\/[^\/]+\/([\w-]+)/);return document.querySelector('.goog-te-combo')?.value||(m?m[1]:'en')}
+function restyle(){
+ const l=language(),en=l==='en',st=document.documentElement.style;
+ // whole words for other languages, so they translate properly
+ document.querySelectorAll('#grid button').forEach((b,i)=>b.innerHTML=`<i>${tools[i][1]}</i>`+(en?paint(tools[i][2],i*47):`<span style="color:hsl(${i*47} 70% var(--l,36%))">${tools[i][2]}</span>`));
+ if(en){delete document.documentElement.dataset.l;return}
+ const n=[...l].reduce((a,c)=>a*31+c.charCodeAt(0),7);
+ document.documentElement.dataset.l=1+n%3;
+ document.documentElement.dataset.p=n%4;
+ st.setProperty('--g',n%360);
+ st.setProperty('--a',`hsl(${(n+90)%360} 75% 45%)`);
+ st.setProperty('--b',`hsl(${(n+210)%360} 75% 45%)`);
+ desk();
+}
+function initLang(){new google.translate.TranslateElement({pageLanguage:'en'},'lang')}
+document.addEventListener('change',e=>{if(e.target.matches('.goog-te-combo'))setTimeout(restyle,100)});
+addEventListener('pageshow',restyle);
+
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=initLang"></script>
+<style>
+#pick{float:right;position:relative;z-index:8;text-align:left}
+#pick summary{list-style:none;background:#fff;color:#111;border-radius:99px;padding:6px 14px;cursor:pointer}
+#pick div{position:absolute;right:0;width:270px;max-height:55vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 12px 30px #0006}
+#pick div button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#fff;padding:10px;font:700 15px system-ui;cursor:pointer;text-align:left}
+#pick b{background:linear-gradient(90deg,var(--x),var(--y));-webkit-background-clip:text;background-clip:text;color:transparent}
+#grid button{animation:in .6s backwards}
+@keyframes in{from{opacity:0;scale:.5;translate:0 60px}}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;font-size:1.7rem;text-align:center;color:#fff;padding:20px;background:linear-gradient(135deg,var(--a),var(--b));pointer-events:none;animation:out 3.5s forwards}
+@keyframes out{80%{opacity:1}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#grid button,#splash{animation:none}#splash{display:none}}
+</style>
+
+<script>
+Object.assign(related,{icomp:'🪶🖼️📉⚡',resize:'📐📏🖼️↔️',gray:'🌑⚪🖼️🎞️',flip:'🪞🔄🖼️↔️',webp:'🌐🖼️⚡📦',reverse:'🔁📄📑⏪',html:'🧾💻🔤🌐',json:'🧱💻📊🔣'});
+document.querySelectorAll('#grid button').forEach((b,i)=>b.style.animationDelay=i*60+'ms');
+const names={};`en,gb,United Kingdom,English,012169,c8102e
+hi,in,India,हिन्दी,c65d00,138808
+bn,in,India,বাংলা,c65d00,138808
+te,in,India,తెలుగు,c65d00,138808
+ta,in,India,தமிழ்,c65d00,138808
+mr,in,India,मराठी,c65d00,138808
+gu,in,India,ગુજરાતી,c65d00,138808
+kn,in,India,ಕನ್ನಡ,c65d00,138808
+ml,in,India,മലയാളം,c65d00,138808
+pa,in,India,ਪੰਜਾਬੀ,c65d00,138808
+or,in,India,ଓଡ଼ିଆ,c65d00,138808
+as,in,India,অসমীয়া,c65d00,138808
+ur,pk,Pakistan,اردو,01411c,2e7d32
+sa,in,India,संस्कृत,c65d00,138808
+mai,in,India,मैथिली,c65d00,138808
+bho,in,India,भोजपुरी,c65d00,138808
+doi,in,India,डोगरी,c65d00,138808
+gom,in,India,कोंकणी,c65d00,138808
+mni-Mtei,in,India,ꯃꯩꯇꯩ,c65d00,138808
+sd,in,India,سنڌي,c65d00,138808
+ne,np,Nepal,नेपाली,dc143c,003893
+si,lk,Sri Lanka,සිංහල,8d153a,00534e
+zh-CN,cn,China,中文,de2910,a17c00
+ja,jp,Japan,日本語,bc002d,111111
+ko,kr,South Korea,한국어,cd2e3a,0047a0
+th,th,Thailand,ไทย,a51931,2d2a4a
+vi,vn,Vietnam,Tiếng Việt,da251d,9a7b00
+id,id,Indonesia,Indonesia,ce1126,333333
+ms,my,Malaysia,Melayu,cc0001,010066
+tl,ph,Philippines,Filipino,0038a8,ce1126
+ar,sa,Saudi Arabia,العربية,006c35,222222
+fa,ir,Iran,فارسی,239f40,da0000
+iw,il,Israel,עברית,0038b8,0038b8
+tr,tr,Turkey,Türkçe,e30a17,333333
+ru,ru,Russia,Русский,0039a6,d52b1e
+uk,ua,Ukraine,Українська,0057b7,8a7000
+fr,fr,France,Français,0055a4,ef4135
+de,de,Germany,Deutsch,000000,dd0000
+es,es,Spain,Español,aa151b,a67c00
+pt,pt,Portugal,Português,006600,ff0000
+it,it,Italy,Italiano,008c45,cd212a
+nl,nl,Netherlands,Nederlands,ae1c28,21468b
+pl,pl,Poland,Polski,dc143c,333333
+sv,se,Sweden,Svenska,006aa7,8a7000
+el,gr,Greece,Ελληνικά,0d5eaf,0d5eaf
+sw,ke,Kenya,Kiswahili,000000,bb0000
+am,et,Ethiopia,አማርኛ,078930,da121a
+af,za,South Africa,Afrikaans,007a4d,002395`.split('\n').forEach(r=>{const c=r.split(',');names[c[0]]=c[3]});
+const places=`in,India,c65d00,138808,en hi bn te ta mr gu kn ml pa or as ur sa mai bho doi gom mni-Mtei sd ne
+us,United States,3c3b6e,b22234,en es
+gb,United Kingdom,012169,c8102e,en
+ca,Canada,d80621,8a0010,en fr
+au,Australia,012169,c8102e,en
+pk,Pakistan,01411c,2e7d32,ur en pa sd
+np,Nepal,dc143c,003893,ne mai bho
+lk,Sri Lanka,8d153a,00534e,si ta en
+sg,Singapore,c8102e,333333,en zh-CN ms ta
+my,Malaysia,cc0001,010066,ms en zh-CN ta
+cn,China,de2910,a17c00,zh-CN
+jp,Japan,bc002d,111111,ja
+kr,South Korea,cd2e3a,0047a0,ko
+th,Thailand,a51931,2d2a4a,th
+vn,Vietnam,da251d,9a7b00,vi
+id,Indonesia,ce1126,333333,id
+ph,Philippines,0038a8,ce1126,tl en
+ae,UAE,00732f,c8102e,ar en hi ur
+sa,Saudi Arabia,006c35,222222,ar
+ir,Iran,239f40,da0000,fa
+il,Israel,0038b8,0038b8,iw ar
+tr,Turkey,e30a17,333333,tr
+ru,Russia,0039a6,d52b1e,ru
+ua,Ukraine,0057b7,8a7000,uk
+fr,France,0055a4,ef4135,fr
+de,Germany,000000,dd0000,de
+ch,Switzerland,d52b1e,333333,de fr it
+es,Spain,aa151b,a67c00,es
+pt,Portugal,006600,ff0000,pt
+br,Brazil,009c3b,002776,pt
+mx,Mexico,006847,ce1126,es
+it,Italy,008c45,cd212a,it
+nl,Netherlands,ae1c28,21468b,nl
+pl,Poland,dc143c,333333,pl
+se,Sweden,006aa7,8a7000,sv
+gr,Greece,0d5eaf,0d5eaf,el
+ke,Kenya,000000,bb0000,sw en
+et,Ethiopia,078930,da121a,am
+za,South Africa,007a4d,002395,en af`;
+function setLang(code){
+ const c=document.querySelector('.goog-te-combo');
+ if(code==='en'){document.cookie='googtrans=;path=/;max-age=0';return location.reload()}
+ if(c){c.value=code;c.dispatchEvent(new Event('change',{bubbles:true}))}
+ else{document.cookie='googtrans=/en/'+code+';path=/';location.reload()}
+}
+const lsel=document.createElement('select');
+lsel.hidden=true;lsel.className='notranslate';lsel.style.cssText='float:right;clear:right;margin-top:6px;padding:8px;border-radius:9px';
+$('pick').after(lsel);
+lsel.onchange=()=>setLang(lsel.value);
+$('pick').querySelector('summary').textContent='🌐 Country';
+places.split('\n').forEach(row=>{
+ const [cc,country,x,y,codes]=row.split(','),b=document.createElement('button');
+ b.type='button';b.style.cssText=`--x:#${x};--y:#${y}`;
+ b.innerHTML=`<img src="https://flagcdn.com/24x18/${cc}.png" width="24" height="18" alt=""><b>${country}</b>`;
+ b.onclick=()=>{
+  $('pick').open=false;$('pick').querySelector('summary').textContent=country;
+  lsel.replaceChildren(new Option('Choose language',''),...codes.split(' ').map(c=>new Option(c==='en'?'English':names[c],c)));
+  lsel.hidden=false;
+ };
+ $('pick').lastElementChild.append(b);
+});
+</script>
+<style>
+#desk{display:none}
+#slides{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.7}
+#slides img{position:absolute;width:90px}
+#mic{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));width:64px;height:64px;border:0;border-radius:50%;font-size:1.8rem;background:var(--a,#4b2bd6);box-shadow:0 6px 20px #0006;cursor:pointer;margin:0}
+#mic.on{background:#d6002a;outline:6px solid #d6002a55}
+#say{position:fixed;left:12px;right:92px;bottom:24px;background:#111;color:#fff;padding:10px;border-radius:12px}
+#say:empty{display:none}
+html[data-m=night] #slides{opacity:.3}
+</style>
+<div id="slides" aria-hidden="true"></div>
+<script>
+const slogans=['Files made friendly','Your pocket file desk','Convert in a few taps','Paperwork, made lighter'];
+let n=0;try{n=(+localStorage.s||0)+1;localStorage.s=n}catch(e){}
+$('slogan').textContent=slogans[n%slogans.length];
+// drawn pictures: book, page, pen, pencil, sharpener, eraser, notebook, folder, ruler, open book
+const art=[
+ c=>`<rect x="20" y="10" width="60" height="80" rx="6" fill="${c}"/><path d="M28 10v80M40 30h28M40 42h28" stroke="#fff" stroke-width="4"/>`,
+ c=>`<path d="M22 8h40l18 18v66H22z" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M32 40h36M32 54h36M32 68h24" stroke="${c}" stroke-width="4"/>`,
+ c=>`<path d="M40 8h20v62L50 94 40 70z" fill="${c}"/><path d="M60 14h8v36h-8" fill="#333"/>`,
+ c=>`<path d="M38 20h24v54H38z" fill="${c}"/><path d="M38 74l12 22 12-22z" fill="#e8b878"/><path d="M45 87l5 9 5-9z"/><rect x="38" y="6" width="24" height="14" rx="4" fill="#f4829a"/>`,
+ c=>`<path d="M15 35l60-10 12 40-60 12z" fill="${c}"/><circle cx="36" cy="55" r="11" fill="#222"/><path d="M45 38l32-5 3 10-32 6z" fill="#ccc"/>`,
+ c=>`<g transform="rotate(-20 50 50)"><rect x="12" y="32" width="76" height="36" rx="8" fill="#f4829a"/><rect x="42" y="32" width="34" height="36" fill="${c}"/></g>`,
+ c=>`<rect x="20" y="10" width="64" height="80" rx="5" fill="${c}"/><path d="M14 22h14M14 40h14M14 58h14M14 76h14" stroke="#555" stroke-width="5"/>`,
+ c=>`<path d="M8 22h32l8 10h44v54H8z" fill="${c}"/>`,
+ c=>`<rect x="6" y="38" width="88" height="24" fill="${c}"/><path d="M16 38v12M28 38v8M40 38v12M52 38v8M64 38v12M76 38v8" stroke="#222" stroke-width="3"/>`,
+ c=>`<path d="M50 24Q30 10 6 20v62q24-10 44 4 20-14 44-4V20Q70 10 50 24z" fill="#fff" stroke="${c}" stroke-width="5"/><path d="M50 24v62" stroke="${c}" stroke-width="4"/>`];
+let turn=0;
+function slide(){
+ if(document.hidden)return;
+ const box=$('slides'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,t=turn++;
+ [...box.children].forEach(e=>{e.animate([{transform:'none'},{transform:'translateX(-120vw)'}],{duration:700,fill:'forwards'}).onfinish=()=>e.remove()});
+ for(let i=0;i<5;i++){
+  const e=new Image(),c=`hsl(${Math.random()*360} 75% 50%)`;
+  e.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${art[(t%2)*5+i](c)}</svg>`);
+  e.style.cssText=`left:${i%2?62+Math.random()*12:3+Math.random()*15}%;top:${4+i*19}%;rotate:${Math.random()*40-20}deg`;
+  box.append(e);
+  if(!still)e.animate([{transform:'translateX(120vw)'},{transform:'none'}],{duration:700});
+ }
+}
+
+
+</script>
+<style>
+#bye{position:fixed;inset:0;margin:auto;height:fit-content;text-align:center;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,#7b2ff7,#d6247a);border:0;border-radius:20px;padding:28px}
+#done{display:block;margin:0 auto 90px;font:700 1rem system-ui;padding:12px 24px;border:0;border-radius:99px;background:#fff;color:#111;cursor:pointer}
+</style>
+<dialog id="bye"><div style="font-size:3rem">😊✨</div><p>Thanks for visiting!<br>Have a good day.</p><button type="button" id="byeok">Close</button></dialog>
+<button type="button" id="done">I’m done</button>
+<script>
+let thanked=false;
+function thanks(){if(!$('bye').open&&!$('box').open){thanked=true;$('bye').showModal()}}
+$('done').onclick=thanks;
+$('byeok').onclick=()=>$('bye').close();
+// computers only: pointer leaving through the top, after a tool was used, once per visit
+let used=false;
+$('go').addEventListener('click',()=>used=true);
+document.documentElement.addEventListener('mouseleave',e=>{if(e.clientY<=0&&used&&!thanked)thanks()});
+</script>
+<style>
+*{font-family:Calibri,Carlito,sans-serif!important}
+#grid i,#emo,#box>span,dialog::after{display:none!important}
+html.solid body{background:var(--solid)!important}
+html.solid body::before{display:none}
+html.solid :is(header,footer){color:var(--ink)!important}
+#slides img{width:96px;animation:float linear infinite}
+@keyframes float{from{translate:0 110vh}to{translate:0 -130px}}
+@media(prefers-reduced-motion:reduce){#slides img{animation-play-state:paused}}
+#open{display:block;margin:10px auto;padding:8px 18px;border:0;border-radius:99px;cursor:pointer}
+#look button{width:auto;margin:4px;padding:8px 12px;background:#eee;color:#111;border:2px solid #0002}
+#look button.sel{border-color:#0071e3;border-width:3px}
+#look input[type=color]{height:44px;padding:2px}
+</style>
+<dialog id="look" class="notranslate"><h3>Background colour</h3><div id="cols"></div><input type="color" id="any" aria-label="Any colour"><h3>Website name</h3><div id="nm"></div><h3>Logo</h3><div id="lo"></div><h3>Voice icon</h3><div id="mi"></div><h3>Country</h3><select id="cty" style="width:100%;padding:10px"></select><button type="button" id="lookx">Done</button></dialog>
+<script>
+const get=k=>{try{return localStorage['k_'+k]}catch(e){}},put=(k,v)=>{try{localStorage['k_'+k]=v}catch(e){}};
+const box_=(body,fill='#0071e3')=>`<svg width="42" height="42" viewBox="0 0 48 48" style="vertical-align:middle"><rect width="48" height="48" rx="12" fill="${fill}"/>${body}</svg>`;
+const logos=[
+ box_('<path d="M13 9h15l8 8v22H13z" fill="#fff"/><path d="M26 18l-8 10h6l-2 8 9-11h-6z" fill="#7b2ff7"/>','#7b2ff7'),
+ box_('<path d="M15 11h20v7H23v5h10v7H23v8h-8z" fill="#fff"/>','#1d1d1f'),
+ box_('<path d="M10 14h20v26H10z" fill="#fff" opacity=".5"/><path d="M18 8h20v26H18z" fill="#fff"/>','#ff6a00'),
+ box_('<path d="M24 14q-7-6-15-2v24q8-3 15 2 7-5 15-2V12q-8-4-15 2v24" fill="none" stroke="#fff" stroke-width="3"/>','#0a8f6a')];
+const line=d=>`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+const mics=[
+ line('<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'),
+ line('<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>'),
+ line('<path d="M4 5h16v11H10l-5 4v-4H4zM8 10h.1M12 10h.1M16 10h.1"/>'),
+ line('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/>')];
+const sites=['File Mithra','DocNest','PaperPilot','Inkfold','File Mithra'];
+function brand(){
+ const name=sites[+get('nm')||0],logo=logos[+get('lo')||0];
+ document.querySelector('b.logo').innerHTML=logo+' '+name;
+ 
+ document.title=name+': Free PDF, image and document tools';
+ document.querySelector('footer').textContent=`Bookmark ${name} for your next file.`;
+ 
+}
+function paintBg(c){
+ const h=document.documentElement;
+ h.classList.toggle('solid',!!c);
+ if(!c)return;
+ const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+ h.style.setProperty('--solid',c);
+ h.style.setProperty('--ink',r*.3+g*.6+b*.1>150?'#111':'#fff');
+}
+function choices(id,key,list){
+ list.forEach((html,i)=>{
+  const b=document.createElement('button');b.type='button';b.innerHTML=html;
+  b.className=i===(+get(key)||0)?'sel':'';
+  b.onclick=()=>{put(key,i);[...$(id).children].forEach(x=>x.className='');b.className='sel';brand()};
+  $(id).append(b);
+ });
+}
+choices('nm','nm',sites);choices('lo','lo',logos);choices('mi','mi',mics.map(m=>m.replace('#fff','#111')));
+[['Auto',''],['White','#ffffff'],['Silver','#e3e4e5'],['Space grey','#535150'],['Midnight','#191f2a'],['Starlight','#f0e5d3'],['Blue','#2997ff'],['Green','#34c759'],['Yellow','#ffd60a'],['Orange','#ff9f0a'],['Red','#c1121f'],['Pink','#ff8fab'],['Purple','#8e6cc0']].forEach(([n,c])=>{
+ const b=document.createElement('button');b.type='button';b.textContent=n;
+ if(c)b.style.borderLeft='16px solid '+c;
+ b.onclick=()=>{put('bg',c);paintBg(c)};
+ $('cols').append(b);
+});
+$('any').oninput=e=>{put('bg',e.target.value);paintBg(e.target.value)};
+const countries=[...$('pick').lastElementChild.children];
+$('cty').append(new Option('Choose country',''),...countries.map((b,i)=>new Option(b.textContent,i)));
+$('cty').onchange=e=>{if(e.target.value)countries[e.target.value].click()};
+const open_=document.createElement('button');open_.id='open';open_.type='button';open_.textContent='Customize';
+open_.onclick=()=>$('look').showModal();$('lookx').onclick=()=>$('look').close();
+document.querySelector('header').append(open_);
+brand();paintBg(get('bg'));
+// slow floating stationery with words
+const notes=['Notes','Ideas','Report','Chapter 1','To do','Draft','Story','Invoice'];
+$('slides').textContent='';
+for(let i=0;i<24;i++){
+ const e=new Image(),c=`hsl(${Math.random()*360} 70% 48%)`,k=[0,1,9,6,2,3][i%6];
+ const word=[0,1,9,6].includes(k)?`<text x="50" y="62" text-anchor="middle" font-family="Calibri,sans-serif" font-size="17" font-weight="bold" fill="#111" stroke="#fff" stroke-width="4" paint-order="stroke">${pick(notes)}</text>`:'';
+ e.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${art[k](c)}${word}</svg>`);
+ const t=45+Math.random()*30;
+ e.style.cssText=`left:${(i%4)*26+Math.random()*10}%;top:0;rotate:${Math.random()*40-20}deg;animation-duration:${t}s;animation-delay:-${(i/24)*t}s`;
+ $('slides').append(e);
+}
+</script>
+<style>
+html body #grid button{--s:80%;--l:36%;color:#12302b}
+html[data-m] body #grid button{background:#fff!important;border-bottom:6px solid var(--c)}
+html body #grid i{display:grid!important;width:56px;height:56px;place-items:center;border-radius:14px;margin-bottom:10px;background:color-mix(in srgb,var(--c) 20%,#fff)}
+html[data-l="1"] body #grid i{margin:0;border-radius:50%}
+html[data-l="2"] body #grid i{margin:0 auto 10px}
+</style>
+<style>
+#open{display:none}
+#slides{opacity:.35}
+html[data-m=night] #slides{opacity:.18}
+#slides img{position:absolute;left:12vw;top:28vh;width:min(76vw,420px);filter:grayscale(1);animation:none}
+</style>
+<script>
+// fixed brand: File Mithra, default logo and voice icon, automatic background
+document.querySelector('b.logo').innerHTML=logos[0]+' File Mithra';
+
+document.title='File Mithra: Free PDF, image and document tools';
+document.querySelector('footer').textContent='Bookmark File Mithra for your next file.';
+
+paintBg('');
+// default country India, language English (or the one already chosen)
+countries[0].click();
+lsel.value=language();
+// one big grey picture every 3 seconds: book, paper, pencil, eraser, sharpener
+const order=[0,1,3,5,4];
+let at=0;const start=Math.random()*360;
+function big(){
+ if(document.hidden)return;
+ const box=$('slides'),e=new Image();
+ e.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${art[order[at%order.length]]((at++,'#4a6fa5'))}</svg>`);
+ box.replaceChildren(e);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  e.animate([{transform:'perspective(900px) translateX(100vw) rotateY(-80deg)',opacity:0},{transform:'perspective(900px) rotateY(-18deg)',opacity:1,offset:.25},{transform:'perspective(900px) rotateY(18deg)',opacity:1,offset:.75},{transform:'perspective(900px) translateX(-100vw) rotateY(80deg)',opacity:0}],{duration:3000,easing:'ease-in-out',fill:'forwards'});
+}
+big();setInterval(big,3000);
+</script>
+<style>
+#slides{opacity:.6}
+html[data-m=night] #slides{opacity:.4}
+#slides img{filter:drop-shadow(14px 18px 6px #0006)}
+#grid{perspective:900px}
+html body #grid button{transform:rotateX(9deg);box-shadow:0 2px 0 #cfd3da,0 6px 0 var(--c),0 16px 22px #0005;border-bottom:0!important;text-shadow:1px 1px 0 #0002,2px 2px 0 #0001}
+html body #grid button:hover,html body #grid button:focus-visible{transform:rotateX(0) translateY(-8px) scale(1.04)}
+html body #grid button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+html body #grid i{box-shadow:inset 0 -4px 0 #0002,0 5px 8px #0003}
+h1,b.logo{text-shadow:1px 1px 0 #0005,2px 2px 0 #0004,3px 3px 0 #0003,6px 8px 12px #0005}
+html[data-m=day] :is(h1,b.logo){text-shadow:1px 1px 0 #fff,3px 3px 0 #0002}
+dialog{box-shadow:0 10px 0 #0004,0 30px 50px #0008}
+dialog button,#find{box-shadow:0 5px 0 #0004}
+</style>
+<style>
+html body #grid button, html[data-l] body #grid button:nth-child(n){transform:none;rotate:none}
+html body #grid button:hover, html body #grid button:focus-visible{transform:translateY(-4px)}
+html body #grid button:active{transform:translateY(4px)}
+</style>
+<style>
+html body #grid i{width:84px;height:84px;background:none;box-shadow:none;border-radius:20px}
+#grid i svg{display:block;width:84px;height:84px;filter:drop-shadow(0 5px 5px #0004)}
+</style>
+<script>
+// first File Mithra logo (orange to purple)
+document.querySelector('b.logo').innerHTML='<svg width="42" height="42" viewBox="0 0 48 48" style="vertical-align:middle"><defs><linearGradient id="old" x2="1" y2="1"><stop stop-color="#ff7a18"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#old)"/><path d="M13 9h15l8 8v22H13z" fill="#fff"/><path d="M26 18l-8 10h6l-2 8 9-11h-6z" fill="#7b2ff7"/></svg> File Mithra';
+const pairs={merge:'PDF ALL',split:'PDF 1|2',compress:'PDF MIN',organize:'PDF 123',rotate:'PDF ↻',number:'PDF #',water:'PDF ©',img2pdf:'IMG PDF',pdf2img:'PDF IMG',pdf2txt:'PDF TXT',jpg:'IMG JPG',png:'IMG PNG',word:'DOC TXT',csv:'XLS CSV',xlsx:'CSV XLS',icomp:'IMG MIN',resize:'IMG ↔',gray:'IMG B&amp;W',flip:'IMG ⇋',webp:'IMG WEBP',reverse:'PDF ⇅',html:'DOC WEB',json:'CSV {}'};
+tools.forEach((t,i)=>{
+ const h=(195+i*29)%360;
+ const glyph=(label,x)=>label==='IMG'
+  ?`<g transform="translate(${x} 33)"><rect width="30" height="34" rx="3" fill="#fff"/><rect x="3" y="3" width="24" height="22" fill="#2c5282"/><path d="M5 23l8-11 5 6 3-3 5 8z" fill="#fff"/><circle cx="20" cy="9" r="3" fill="#fff"/></g>`
+  :`<g transform="translate(${x} 33)"><path d="M3 0h18l9 9v22q0 3-3 3H3q-3 0-3-3V3q0-3 3-3z" fill="#fff"/><text x="15" y="24" text-anchor="middle" font-size="${label.length>3?9:11}" font-weight="bold" fill="#1f3a5f">${label}</text></g>`;
+ const [from,to]=pairs[t[0]].split(' ');
+ t[1]=`<svg viewBox="0 0 100 100" aria-hidden="true" translate="no"><defs><linearGradient id="t${i}" x2="1" y2="1"><stop stop-color="#2c5282"/><stop offset="1" stop-color="#1f3a5f"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#t${i})"/>${glyph(from,9)}<path d="M43 50h12m-5-6l6 6-6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${glyph(to,61)}</svg>`;
+});
+restyle();
+</script>
+<style>
+html{--a:#1f3a5f!important;--b:#2c5282!important;--d:#eef2f7!important;--solid:#eef2f7}
+html[data-m=night]{--d:#0f1b2d!important}
+html body::before,#shuffle{display:none}
+html body{background:var(--d)!important}
+html body #grid button{--c:#1f3a5f!important;background:#fff!important;box-shadow:0 2px 0 #cfd8e3,0 6px 0 #1f3a5f,0 14px 20px #0003}
+html body #grid button span,html body #name span{color:#1f3a5f!important}
+html body header, html body footer{color:#1f3a5f!important;text-shadow:none}
+html body :is(h1,b.logo){text-shadow:none}
+html[data-m=night] body :is(header,footer){color:#eef2f7!important}
+html body #find{border-color:#1f3a5f;background:#fff!important;color:#1f3a5f}
+html body #box{background:#f8fafc!important;color:#1f3a5f;border-top-color:#1f3a5f!important}
+html body #box #go{background:#1f3a5f!important}
+html body #box #files{border-color:#1f3a5f;background:#fff}
+html body #bye{background:#1f3a5f}
+html body #slides{opacity:.18}
+html body #pick b{background:none;color:#1f3a5f}
+</style>
+<script>
+// same navy logo
+document.querySelector('b.logo').innerHTML=document.querySelector('b.logo').innerHTML.replace(/#ff7a18|#7b2ff7/g,'#1f3a5f');
+</script>
+<style>
+html,html[data-m]{--a:#4a90d9!important;--b:#7db7ee!important;--d:#f5faff!important;--s:80%;--l:36%;color-scheme:light}
+html body #grid button{--c:#4a90d9!important;box-shadow:0 2px 0 #dbe7f3,0 6px 0 #4a90d9,0 12px 18px #0001}
+html body #grid button span,html body #name span,html body header,html body footer,html[data-m] body :is(header,footer){color:#1d4f80!important}
+html body #box #go,html body #bye{background:#3b7fc4!important}
+html body #find{border-color:#4a90d9}
+html body #slides,html[data-m] body #slides{opacity:.12}
+#mode{display:none}
+b.logo .pg{transform-origin:60px 100px;transform:rotate(var(--r))}b.logo .l{--r:-18deg}b.logo .r{--r:18deg}
+html body #splash{background:#fff;padding:0;animation:out 3.2s forwards}
+#splash svg{width:170px;height:170px;overflow:visible}
+#splash .pg{transform-origin:60px 100px;animation:fan 1s .2s cubic-bezier(.2,1.4,.4,1) both}
+#splash .l{--r:-18deg}#splash .r{--r:18deg}#splash .m{--r:0deg}
+@keyframes fan{from{transform:scale(.2);opacity:0}to{transform:rotate(var(--r))}}
+#splash .all{animation:blink .5s 1.3s 3}
+@keyframes blink{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){html body #splash{display:none}}
+</style>
+<script>
+$('mode').value='day';mode();
+const fileLogo=`<defs><linearGradient id="fm" x2="1" y2="1"><stop stop-color="#5bb8f5"/><stop offset="1" stop-color="#2f5fd0"/></linearGradient></defs><g class="all"><rect x="10" y="10" width="100" height="100" rx="26" fill="url(#fm)"/><path d="M36 27h33l19 19v43q0 5-5 5H36q-5 0-5-5V32q0-5 5-5z" fill="#fff"/><path d="M69 27v14q0 5 5 5h14z" fill="#b9d8f5"/><path d="M45 60h28l-7-7M75 74H47l7 7" fill="none" stroke="#2f5fd0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+document.querySelector('b.logo').innerHTML=`<svg width="46" height="46" viewBox="10 10 100 100" style="vertical-align:middle">${fileLogo}</svg> File Mithra`;
+</script>
+<style>
+#splash{overflow:hidden}
+#splash svg{position:relative;z-index:1}
+#splash i{position:absolute;left:calc(50% - 90px);top:calc(50% - 90px);width:180px;height:180px;border-radius:50%;background:#4a90d955;animation:wave 1.8s ease-out both}
+#splash i:nth-of-type(2){animation-delay:.45s}
+#splash i:nth-of-type(3){animation-delay:.9s}
+@keyframes wave{from{transform:scale(.4);opacity:1}to{transform:scale(4);opacity:0}}
+</style>
+
+<style>
+html body #splash{animation:out 4.2s forwards}
+#splash svg{animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+</style>
+<style>
+/* logo stays still: no blink, no pop */
+html body #splash svg, html body #splash .all{animation:none}
+</style>
+</body>
+</html>
